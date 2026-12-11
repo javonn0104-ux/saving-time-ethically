@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Saving Time Ethically</title>
+<meta name="claude:search" content="An interactive, phone-friendly guide that shows local artists and creators how to use AI ethically to save time. Visitors pick one of five topics (automation, tedious tasks, deadlines and hidden fees, event planning, brainstorming) to see how it's done with AI, what each step leaves to the human, how it benefits them, and where the ethical lines are, then try a short ethics quiz. Sea blue, violet and mint design. Also called an AI ethics toolkit, how-to guide or interactive brochure.">
+<style>
+/* VOICE: friendly coach for working artists, plain, encouraging
+IDEA: a creator's field guide: pick a job, see the method
+PICTURE: five big topic cards in the hero; the chosen topic opens as a You/AI step flow
+COLOUR+TYPE: sea blue dominant, violet support, mint accent; Helvetica Neue
+LAYOUT: hero picker, ground rules, topic detail, quiz, sources; one column on phones */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#061c2b);--ink:light-dark(#08263a,#e6f3fa);--soft:light-dark(#4a6577,#9fbccd);--card:light-dark(#eef7fc,#0b2b40);--line:light-dark(#cfe3ee,#17415c);--sea:#0E6BA8;--deep:#08324D;--violet:#7B3FE4;--mint:#7CF5C4;--ok:light-dark(#0a7d55,#7CF5C4);--bad:light-dark(#c0263a,#ff8a98)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Helvetica Neue",Helvetica,Arial,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}.wrap{max-width:1100px;margin:0 auto}
+h1,h2,h3{line-height:1.08;text-wrap:balance;margin:0}h2{font-size:clamp(26px,4vw,36px)}
+button{font:inherit;cursor:pointer}:focus-visible{outline:3px solid var(--mint);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.hero{background:var(--deep);color:#fff;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;width:560px;height:560px;right:-180px;top:-220px;border-radius:50%;background:radial-gradient(circle,var(--sea) 0,transparent 68%)}
+.hero::after{content:"";position:absolute;width:400px;height:400px;left:-160px;bottom:-230px;border-radius:50%;background:radial-gradient(circle,var(--violet) 0,transparent 70%);opacity:.7}
+.hero .wrap{position:relative;z-index:1}
+.by{color:var(--mint);font-weight:600;font-size:15px;margin:0 0 14px}
+.hero h1{font-size:clamp(34px,6vw,52px);font-weight:800;max-width:15em}
+.lead{font-size:18px;max-width:38em;color:#d5e9f5;margin:16px 0 0}
+.pick{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:30px}
+.pc{text-align:left;border:2px solid rgba(255,255,255,.18);background:rgba(255,255,255,.07);color:#fff;border-radius:18px;padding:16px;min-height:132px;display:flex;flex-direction:column;justify-content:space-between;gap:10px;transition:transform .2s,background .2s}
+.pc:hover{transform:translateY(-3px);background:rgba(255,255,255,.13)}
+.pc[aria-pressed=true]{background:var(--mint);border-color:var(--mint);color:#06261d}
+.pc svg{width:34px;height:34px}.pc strong{font-size:17px;line-height:1.2}.pc small{font-size:13px;opacity:.8}
+.hint{margin:14px 0 0;color:#bcd7e6;font-size:14px}
+@media(max-width:900px){.pick{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:560px){.pick{grid-template-columns:repeat(2,minmax(0,1fr))}.pc{min-height:112px}}
+</style>
+<header class="band hero">
+<div class="wrap">
+<p class="by">Ja'Vonn, Krey, Ethan &amp; Alex · West Ottawa High School · Holland, MI</p>
+<h1>Saving time ethically: how local artists &amp; creators can use AI with confidence</h1>
+<p class="lead">AI isn't going away, and the U.S. isn't banning it. Every new technology, from the camera to Photoshop, went through the same thing: people learned to use it well. Pick a topic to see how it works with AI, what it gives you, and where the ethical lines are.</p>
+<div class="pick" id="pick"></div>
+<p class="hint">Tap a topic to see how it works.</p>
+</div>
+</header>
+<style>
+.rules{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:22px}
+.rule{background:var(--card);border-radius:18px;padding:20px}
+.rule span{display:inline-grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--violet);color:#fff;font-weight:700;margin-bottom:10px}
+.rule h3{font-size:19px;margin-bottom:6px}.rule p{margin:0;color:var(--soft);font-size:15px}
+.sub{color:var(--soft);margin:8px 0 0;max-width:44em}
+@media(max-width:900px){.rules{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:520px){.rules{grid-template-columns:1fr}}
+</style>
+<section class="band">
+<div class="wrap">
+<h2>The 4 rules behind every topic</h2>
+<p class="sub">Every topic on this page follows these four rules.</p>
+<div class="rules">
+<div class="rule"><span>1</span><h3>You stay the author</h3><p>The U.S. Copyright Office (2025) says work where a human makes the creative choices can be protected. Work made entirely by AI can't. Keep your hands on the creative part.</p></div>
+<div class="rule"><span>2</span><h3>Protect people</h3><p>Don't feed AI someone else's art, a client's private info, or documents you aren't allowed to share.</p></div>
+<div class="rule"><span>3</span><h3>Be honest</h3><p>Say when AI helped, and never let it claim things about your work that aren't true.</p></div>
+<div class="rule"><span>4</span><h3>Double-check</h3><p>AI can be confidently wrong, especially about numbers, dates and facts. You're the final check.</p></div>
+</div>
+</div>
+</section>
+<style>
+.detail{border-top:1px solid var(--line)}
+.dh{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center}
+.dh h2{font-size:clamp(28px,4.4vw,42px)}
+.tool{background:var(--violet);color:#fff;border-radius:999px;padding:5px 14px;font-size:14px;font-weight:600}
+.what{font-size:18px;color:var(--soft);margin:10px 0 0;max-width:42em}
+.ben{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:26px}
+.b{background:var(--sea);color:#fff;border-radius:18px;padding:18px}
+.b strong{display:block;font-size:18px;margin-bottom:4px}.b p{margin:0;font-size:15px;color:#e1f1fa}
+.stat{display:flex;gap:16px;align-items:center;margin-top:14px;background:var(--card);border-radius:18px;padding:16px 20px}
+.stat b{font-size:clamp(36px,6vw,48px);line-height:1;color:var(--violet);white-space:nowrap}
+.stat p{margin:0;font-size:15px}.stat small{display:block;color:var(--soft);font-size:13px;margin-top:2px}
+.cols{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:28px;margin-top:34px}
+.cols h3{font-size:22px;margin-bottom:14px}
+.legend{display:flex;gap:14px;font-size:13px;color:var(--soft);margin:-6px 0 12px}
+.flow{list-style:none;margin:0;padding:0;position:relative}
+.flow::before{content:"";position:absolute;left:21px;top:10px;bottom:10px;width:2px;background:var(--line)}
+.flow li{position:relative;display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;padding-bottom:16px}
+.who{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:800;position:relative;z-index:1}
+.who.you{background:var(--mint);color:#06261d}.who.ai{background:var(--violet);color:#fff}
+.flow strong{display:block;font-size:17px}.flow p{margin:2px 0 0;color:var(--soft);font-size:15px}
+.dot{display:inline-block;width:12px;height:12px;border-radius:50%;vertical-align:-1px;margin-right:5px}
+.side{display:grid;gap:14px;align-content:start}
+.prompt{background:var(--deep);color:#e8f5fb;border-radius:18px;padding:18px}
+.prompt h4{margin:0 0 8px;font-size:15px;color:var(--mint)}.prompt p{margin:0 0 12px;font-size:15px}
+.copy{background:var(--mint);color:#06261d;border:0;border-radius:999px;padding:10px 18px;min-height:44px;font-weight:700}
+.dd{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.dd div{border-radius:16px;padding:14px;border:2px solid}.dd h4{margin:0 0 6px;font-size:15px}.dd ul{margin:0;padding-left:18px;font-size:14px}
+.do{border-color:var(--ok)!important}.do h4{color:var(--ok)}.dont{border-color:var(--bad)!important}.dont h4{color:var(--bad)}
+.conf{background:var(--violet);color:#fff;border-radius:18px;padding:18px;font-size:16px}.conf b{color:var(--mint)}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:28px}
+.nav button{border:2px solid var(--line);background:none;color:var(--ink);border-radius:999px;padding:10px 18px;min-height:44px}
+.nav button:disabled{opacity:.4;cursor:default}
+.fade{animation:fade .35s ease}@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media(max-width:820px){.ben{grid-template-columns:1fr}.cols{grid-template-columns:1fr}}
+@media(max-width:420px){.dd{grid-template-columns:1fr}}
+</style>
+<section class="band detail" id="detail">
+<div class="wrap" id="panel"></div>
+</section>
+<style>
+.quiz{background:var(--violet);color:#fff}
+.qcard{background:rgba(255,255,255,.1);border-radius:18px;padding:22px;margin-top:20px;max-width:760px}
+.qcard p.q{font-size:19px;margin:0 0 16px}.qn{color:var(--mint);font-weight:700;font-size:14px}
+.qbtns{display:flex;flex-wrap:wrap;gap:10px}
+.qbtns button{border:0;border-radius:999px;padding:12px 22px;min-height:44px;font-weight:700;background:#fff;color:var(--deep)}
+.qbtns button:disabled{opacity:.5;cursor:default}
+.fb{margin-top:14px;font-size:16px}.fb b{color:var(--mint)}
+.qnext{margin-top:14px;background:var(--mint);color:#06261d;border:0;border-radius:999px;padding:12px 22px;min-height:44px;font-weight:700}
+</style>
+<section class="band quiz" id="quizband">
+<div class="wrap">
+<h2>Test yourself: ethical or not?</h2>
+<p style="margin:8px 0 0;color:#e4d9fb">Six real situations. Tap your answer.</p>
+<div class="qcard" id="quiz"></div>
+</div>
+</section>
+<style>
+.foot{font-size:14px;color:var(--soft)}.foot a{color:var(--sea)}.foot ul{padding-left:18px}
+</style>
+<footer class="band foot">
+<div class="wrap">
+<h3 style="font-size:18px;color:var(--ink)">Sources</h3>
+<ul>
+<li><a href="https://www.copyright.gov/ai/">U.S. Copyright Office, Copyright and Artificial Intelligence, Part 2: Copyrightability (January 2025)</a></li>
+<li>Adobe, Creators' Toolkit Report (2025), a survey of 16,000 creators</li>
+<li>Adobe, AI and the Creative Frontier (2024)</li>
+<li>Adobe AI Research (2026)</li>
+<li>Tool features change often. Check each tool's own help pages.</li>
+</ul>
+<p>Made by Ja'Vonn, Krey, Ethan &amp; Alex, West Ottawa High School students. AI helped draft this guide; we checked and edited all of it.</p>
+</div>
+</footer>
+<script>
+{
+const IC={
+automate:'<path d="M4 17a8 8 0 0 1 13-9l2-2v6h-6l2-2a5 5 0 0 0-8 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M28 15a8 8 0 0 1-13 9l-2 2v-6h6l-2 2a5 5 0 0 0 8-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>',
+tedious:'<rect x="6" y="4" width="20" height="24" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M11 11h10M11 16h10M11 21h6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
+costs:'<rect x="5" y="7" width="22" height="20" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 13h22M11 4v6M21 4v6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="20" cy="20" r="2.5" fill="currentColor"/>',
+events:'<path d="M5 27V13l11-8 11 8v14" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 27v-8h8v8" fill="none" stroke="currentColor" stroke-width="2"/>',
+ideas:'<path d="M16 4a8 8 0 0 0-5 14v3h10v-3a8 8 0 0 0-5-14z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 25h8M13 28h6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>'};
+const G=[
+{id:"automate",tool:"Zapier",name:"Automate your workflow",short:"Let apps talk to each other",
+what:"Automation connects the apps you already use so routine handoffs happen on their own. A new commission request can land in your spreadsheet and get a reply without you copying anything.",
+ben:[["Hours back every week","No more copying the same info between your form, sheet and inbox."],["Nothing slips","Every request gets logged and answered, even on busy weeks."],["Look professional","Fast, consistent replies make a small artist feel like a real studio."]],
+stat:["51%","of creators want AI to automate repetitive tasks next.","Adobe Creators' Toolkit Report, 2025"],
+flow:[["you","Pick one repeat task","Like logging commission requests and confirming you got them."],["you","Describe it as WHEN → THEN","WHEN someone submits my form → THEN add a row and send a thank-you."],["ai","Zapier builds the automation","Its AI turns your sentence into a working workflow."],["you","Test with fake info","Use your own name until it works right."],["ai","It runs in the background","Every new request is handled the same way."],["you","Check in weekly","Make sure nothing broke and answer the real questions yourself."]],
+prompt:"When someone submits my Google Form commission request, add their name, budget and deadline to my 'Commissions' Google Sheet, and email them that I got their request and will reply within 2 days.",
+dos:["Tell people a reply is automatic","Only collect info people agreed to give","Answer real questions yourself"],donts:["Automate sensitive or personal talks","Store info you don't need","Set it and never check it"],
+conf:"You decide every rule the automation follows. It only does what you told it to do."},
+{id:"tedious",tool:"ChatGPT",name:"Cut the tedious tasks",short:"Captions, descriptions, emails",
+what:"Captions, shop listings, bios and follow-up emails take time away from making. AI can turn your rough notes into a clean draft in seconds, and you finish it in your own voice.",
+ben:[["More time making","Writing chores that took an hour take a few minutes."],["Beat writer's block","A first draft is easier to fix than a blank page."],["Consistent listings","Every product page gets the same clear format."]],
+stat:["90%","of creators say generative AI saves them time and money on menial tasks.","Adobe, AI and the Creative Frontier, 2024"],
+flow:[["you","Write rough notes","What the piece is, materials, size, price and the story behind it."],["ai","AI drafts the caption or listing","It cleans up your notes without adding new facts."],["you","Rewrite it in your voice","Cut anything you'd never say."],["you","Check every fact","Sizes, prices and dates. AI can make up details."],["you","Post it","Save your favorite as a template for next time."]],
+prompt:"Here are my notes about a piece I made: [paste notes]. Write a 2-sentence Instagram caption and a 60-word shop description in a casual, honest voice. Don't add any details that aren't in my notes.",
+dos:["Start from your own notes","Edit until it sounds like you","Fact-check before posting"],donts:["Paste customers' private info","Post it without reading it","Let it exaggerate your work"],
+conf:"The story is yours. AI only speeds up the typing, so the words still come from you."},
+{id:"costs",tool:"Claude",name:"Find deadlines & hidden fees",short:"Read the fine print fast",
+what:"Vendor applications, gallery agreements and seller rules hide important dates and costs in long text. AI can pull every deadline, fee and percentage into one table so you know the real deal before you say yes.",
+ben:[["Know the real cost","Spot commission splits, booth fees, card fees and sales tax."],["Never miss a deadline","Every date ends up in one list you can put on your calendar."],["Ask smarter questions","Walk in knowing exactly what to ask the organizer."]],
+stat:null,
+flow:[["you","Remove private info","Take out signatures, bank details and other people's names."],["ai","AI lists every date and fee","It quotes the exact line for each item."],["you","Check it against the original","Find each item in the real document yourself."],["you","Ask about anything unclear","Ask the organizer, and for big deals have an adult or professional read it."],["you","Decide and add dates to your calendar","The yes or no is always yours."]],
+prompt:"Read this agreement and make a table of every deadline, every fee or percentage I'd pay, and anything I'd give up (like rights to my work). Quote the exact line for each item. Then list questions I should ask before signing.",
+dos:["Treat AI as a second set of eyes","Verify every number","Get a person's advice on big deals"],donts:["Treat AI as a lawyer","Paste documents you can't share","Sign based only on the summary"],
+conf:"You walk in informed. Knowing the fees and deadlines up front puts you in control of the deal."},
+{id:"events",tool:"Notion AI",name:"Plan events & pop-ups",short:"Markets, shows, pop-ups",
+what:"Art markets, gallery nights and pop-ups have dozens of moving parts. AI can turn your event basics into a timeline, a task list and a budget, so you spend less time planning and more time with your community.",
+ben:[["A plan in minutes","A full checklist working backward from your event date."],["A budget you can see","Fees, supplies and expected sales in one table."],["Better every time","Your notes from each event make the next plan stronger."]],
+stat:null,
+flow:[["you","Write the basics","Name, date, place, budget and what you're showing."],["ai","AI builds the timeline","Tasks for 4 weeks out, 2 weeks, 1 week, the day before and the day of."],["ai","AI drafts the budget table","Booth fee, supplies, printing and transport."],["you","Give tasks to real people","Your team decides who does what and by when."],["you","Run the event and debrief","Write what worked so next time is easier."]],
+prompt:"I'm running an art pop-up on [date] at [place] with a $[budget] budget. Make a checklist working backward from the date (4 weeks out, 2 weeks, 1 week, day before, day of) and a simple budget table. Keep it realistic for a small local artist.",
+dos:["Say so if AI made your flyer","Ask before posting photos of people","Adjust the plan to real life"],donts:["Copy another event's branding","Promise things AI made up","Skip the human check-ins"],
+conf:"AI handles the logistics so you can focus on the people. Talking with your community stays human."},
+{id:"ideas",tool:"Gemini",name:"Brainstorm without copying",short:"Beat the blank page",
+what:"AI is a fast idea partner. It can throw out dozens of rough directions for a theme in seconds. You pick, change and combine them, then make the real piece yourself.",
+ben:[["Never stuck","Twenty starting points in the time it takes to sketch one."],["Push your range","See moods, palettes and layouts you might not try."],["Your art stays yours","The making is still all you."]],
+stat:["83%","of creatives use AI for brainstorming.","Adobe AI Research, 2026"],
+flow:[["you","Set the brief","Your theme, medium and audience."],["ai","AI suggests 20 directions","One-line ideas, not finished art."],["you","Choose and change","Pick 2–3 and change them until they're yours."],["you","Make the piece by hand","The final art is your work."],["you","Keep your sketches","They show your human authorship if anyone asks."]],
+prompt:"I'm a [medium] artist making a series about [theme] for [audience]. Give me 20 different concept directions, one line each, mixing moods, color ideas and compositions. Don't reference any living artist's style.",
+dos:["Use ideas as starting points","Mix them with your own sketches","Credit AI if it shaped the idea"],donts:["Prompt 'in the style of' a living artist","Upload other people's art","Sell AI output as hand-made"],
+conf:"Your creative choices make it yours, and that's also what copyright protects."}];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+let cur=Math.max(0,G.findIndex(g=>"#"+g.id===location.hash));
+$("pick").innerHTML=G.map((g,i)=>`<button class="pc" data-i="${i}" aria-pressed="${i===cur}"><svg viewBox="0 0 32 32" aria-hidden="true">${IC[g.id]}</svg><span><strong>${esc(g.name)}</strong><br><small>${esc(g.short)}</small></span></button>`).join("");
+const render=()=>{
+const g=G[cur];
+$("panel").innerHTML=`<div class="fade">
+<div class="dh"><h2>${esc(g.name)}</h2><span class="tool">Example tool: ${esc(g.tool)}</span></div>
+<p class="what">${esc(g.what)}</p>
+<div class="ben">${g.ben.map(b=>`<div class="b"><strong>${esc(b[0])}</strong><p>${esc(b[1])}</p></div>`).join("")}</div>
+${g.stat?`<div class="stat"><b>${esc(g.stat[0])}</b><p>${esc(g.stat[1])}<small>${esc(g.stat[2])}</small></p></div>`:""}
+<div class="cols">
+<div><h3>How it's done ethically</h3>
+<div class="legend"><span><i class="dot" style="background:var(--mint)"></i>You</span><span><i class="dot" style="background:var(--violet)"></i>AI</span></div>
+<ol class="flow">${g.flow.map(f=>`<li><span class="who ${f[0]}">${f[0]==="you"?"YOU":"AI"}</span><div><strong>${esc(f[1])}</strong><p>${esc(f[2])}</p></div></li>`).join("")}</ol>
+</div>
+<div class="side">
+<div class="prompt"><h4>Example prompt</h4><p>${esc(g.prompt)}</p><button class="copy" id="copy">Copy prompt</button></div>
+<div class="dd"><div class="do"><h4>Do</h4><ul>${g.dos.map(d=>`<li>${esc(d)}</li>`).join("")}</ul></div><div class="dont"><h4>Don't</h4><ul>${g.donts.map(d=>`<li>${esc(d)}</li>`).join("")}</ul></div></div>
+<div class="conf"><b>Why you can feel confident:</b> ${esc(g.conf)}</div>
+</div>
+</div>
+<div class="nav"><button id="prev" ${cur===0?"disabled":""}>← ${cur>0?esc(G[cur-1].name):"Previous"}</button><button id="next">${cur===G.length-1?"Test yourself ↓":esc(G[cur+1].name)+" →"}</button></div>
+</div>`;
+document.querySelectorAll(".pc").forEach((b,i)=>b.setAttribute("aria-pressed",i===cur));
+};
+const go=(i,scroll)=>{cur=i;try{history.replaceState(null,"","#"+G[i].id)}catch(e){}render();if(scroll)$("detail").scrollIntoView({behavior:"smooth"})};
+$("pick").addEventListener("click",e=>{const b=e.target.closest(".pc");if(b)go(+b.dataset.i,true)});
+$("panel").addEventListener("click",async e=>{
+const id=e.target.id;
+if(id==="copy"){try{await navigator.clipboard.writeText(G[cur].prompt);e.target.textContent="Copied ✓"}catch(err){e.target.textContent="Press and hold the text to copy"}setTimeout(()=>{e.target.textContent="Copy prompt"},2200)}
+if(id==="prev"&&cur>0)go(cur-1,true);
+if(id==="next"){if(cur<G.length-1)go(cur+1,true);else $("quizband").scrollIntoView({behavior:"smooth"})}
+});
+const Q=[
+["You paste a customer's full name, address and card number into ChatGPT to write their receipt.",0,"Private info stays out of AI tools. Use a receipt template instead."],
+["You write notes about your painting, have AI draft a caption, then rewrite it in your own voice.",1,"The ideas and the final edit are yours. AI only sped up the typing."],
+["You have AI make prints 'in the style of' a local painter you know, then sell them.",0,"That uses another artist's identity without consent or pay. Make your own style."],
+["Claude flags a 30% gallery commission. You find that line in the real agreement and ask the gallery about it before signing.",1,"That's the right way: AI points things out, and you confirm them with real people."],
+["You post an AI-made event flyer and don't mention AI helped.",0,"Close, but add a short note like 'flyer made with AI help.' Honesty builds trust."],
+["Gemini gives you 20 concept ideas. You sketch your own version and paint it by hand.",1,"AI gave you the starting idea. The art and the copyright are yours."]];
+let qi=0,score=0;
+const quiz=()=>{
+if(qi>=Q.length){$("quiz").innerHTML=`<p class="qn">Done</p><p class="q">You got ${score} of ${Q.length}. ${score>=5?"You're ready to use AI ethically and confidently.":"Look over the 4 rules and try again."}</p><button class="qnext" id="qagain">Try again</button>`;return}
+$("quiz").innerHTML=`<p class="qn">Situation ${qi+1} of ${Q.length}</p><p class="q">${esc(Q[qi][0])}</p><div class="qbtns"><button data-a="1">Ethical</button><button data-a="0">Not ethical</button></div><div class="fb" id="fb" aria-live="polite"></div>`;
+};
+$("quiz").addEventListener("click",e=>{
+if(e.target.id==="qagain"){qi=0;score=0;quiz();return}
+if(e.target.id==="qn2"){qi++;quiz();return}
+const a=e.target.dataset.a;if(a===undefined)return;
+const right=+a===Q[qi][1];if(right)score++;
+document.querySelectorAll(".qbtns button").forEach(b=>b.disabled=true);
+$("fb").innerHTML=`<b>${right?"Correct.":"Not quite."}</b> ${esc(Q[qi][2])}<br><button class="qnext" id="qn2">${qi===Q.length-1?"See score":"Next situation →"}</button>`;
+});
+render();quiz();
+}
+</script>
+</body>
+</html>
